@@ -1,0 +1,1768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a0e">
+<title>OurFamily — A Beautiful Story</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#080a0e;
+--panel:#11151c;
+--gold:#c9a875;
+--gold2:#e6d2ad;
+--cream:#f1e9dc;
+--muted:#99969a;
+--line:rgba(201,168,117,.19);
+--serif:'Cormorant Garamond',serif;
+--sans:'DM Sans',sans-serif;
+--script:'Parisienne',cursive;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:90px;
+}
+
+body{
+background:var(--bg);
+color:var(--cream);
+font-family:var(--sans);
+line-height:1.7;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+background:
+radial-gradient(ellipse at 15% 20%,rgba(70,76,100,.12),transparent 40%),
+radial-gradient(ellipse at 85% 80%,rgba(155,115,65,.08),transparent 40%);
+}
+
+img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+a{
+color:inherit;
+text-decoration:none;
+}
+
+button{font-family:inherit}
+
+::selection{
+background:var(--gold);
+color:#080a0e;
+}
+
+.container{
+width:min(1180px,88%);
+margin:auto;
+}
+
+.script{font-family:var(--script)}
+.serif{font-family:var(--serif)}
+
+.eyebrow{
+font-size:10px;
+text-transform:uppercase;
+letter-spacing:4px;
+color:var(--gold);
+font-weight:500;
+}
+
+.gold-line{
+width:48px;
+height:1px;
+background:var(--gold);
+margin:24px auto;
+opacity:.7;
+}
+
+.section-heading{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-heading .eyebrow{margin-bottom:18px}
+
+.section-heading h2{
+font-family:var(--serif);
+font-weight:300;
+font-size:clamp(38px,5vw,64px);
+line-height:1;
+color:var(--cream);
+}
+
+.section-heading h2 em{
+color:var(--gold2);
+font-weight:300;
+}
+
+.section-heading p{
+font-family:var(--script);
+font-size:clamp(22px,2.5vw,28px);
+color:#b9b0a5;
+margin-top:18px;
+}
+
+/* PRELOADER */
+
+.preloader{
+position:fixed;
+inset:0;
+z-index:9999;
+background:#080a0e;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+transition:opacity 1s ease,visibility 1s ease;
+}
+
+.preloader.hide{
+opacity:0;
+visibility:hidden;
+}
+
+.loader-brand{
+font-family:var(--script);
+font-size:38px;
+color:var(--gold2);
+}
+
+.loader-line{
+width:100px;
+height:1px;
+background:rgba(201,168,117,.2);
+margin-top:18px;
+overflow:hidden;
+}
+
+.loader-line::after{
+content:"";
+display:block;
+width:100%;
+height:100%;
+background:var(--gold);
+animation:loader 1.5s ease infinite;
+}
+
+@keyframes loader{
+from{transform:translateX(-100%)}
+to{transform:translateX(100%)}
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+width:100%;
+top:0;
+left:0;
+z-index:1000;
+padding:24px 0;
+transition:.45s ease;
+border-bottom:1px solid transparent;
+}
+
+.navbar.scrolled{
+padding:14px 0;
+background:rgba(8,10,14,.9);
+backdrop-filter:blur(18px);
+border-bottom-color:var(--line);
+}
+
+.nav-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.brand{
+font-family:var(--script);
+font-size:30px;
+color:var(--gold2);
+line-height:1;
+}
+
+.brand small{
+font-family:var(--sans);
+display:block;
+font-size:8px;
+letter-spacing:3px;
+text-transform:uppercase;
+color:#999;
+text-align:center;
+margin-top:7px;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:32px;
+}
+
+.nav-links a{
+font-size:10px;
+letter-spacing:1.7px;
+text-transform:uppercase;
+color:#c5c1bc;
+transition:.3s;
+}
+
+.nav-links a:hover{color:var(--gold2)}
+
+.nav-cta{
+border:1px solid var(--line);
+padding:11px 19px;
+color:var(--gold2)!important;
+}
+
+.menu-btn{
+display:none;
+border:1px solid var(--line);
+background:none;
+color:var(--gold2);
+font-size:20px;
+width:40px;
+height:40px;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+position:relative;
+min-height:100vh;
+min-height:100svh;
+display:flex;
+align-items:center;
+overflow:hidden;
+isolation:isolate;
+}
+
+.hero-bg{
+position:absolute;
+inset:0;
+z-index:-3;
+}
+
+.hero-bg img{
+filter:brightness(.4) saturate(.65);
+transform:scale(1.04);
+animation:heroZoom 16s ease-out forwards;
+}
+
+@keyframes heroZoom{
+to{transform:scale(1)}
+}
+
+.hero-overlay{
+position:absolute;
+inset:0;
+z-index:-2;
+background:
+linear-gradient(90deg,rgba(7,9,13,.95) 0%,rgba(7,9,13,.72) 48%,rgba(7,9,13,.25) 100%),
+linear-gradient(0deg,#080a0e 0%,transparent 40%,rgba(8,10,14,.3) 100%);
+}
+
+.hero-content{
+padding-top:110px;
+max-width:780px;
+}
+
+.hero-kicker{
+display:flex;
+align-items:center;
+gap:15px;
+color:var(--gold);
+font-size:10px;
+letter-spacing:4px;
+text-transform:uppercase;
+margin-bottom:30px;
+}
+
+.hero-kicker::before{
+content:"";
+width:40px;
+height:1px;
+background:var(--gold);
+}
+
+.hero h1{
+font-family:var(--serif);
+font-weight:300;
+font-size:clamp(52px,8vw,105px);
+line-height:.95;
+letter-spacing:-2px;
+color:#f4ede2;
+}
+
+.hero h1 span{
+display:block;
+font-family:var(--script);
+color:var(--gold2);
+font-size:clamp(55px,8vw,95px);
+letter-spacing:0;
+margin-top:16px;
+}
+
+.hero-desc{
+font-family:var(--script);
+font-size:clamp(23px,2.8vw,32px);
+color:#d0c7bb;
+line-height:1.4;
+margin-top:35px;
+max-width:550px;
+}
+
+.hero-side{
+position:absolute;
+right:5%;
+bottom:13%;
+writing-mode:vertical-rl;
+font-size:9px;
+letter-spacing:4px;
+color:#c3b8a6;
+text-transform:uppercase;
+}
+
+.hero-scroll{
+position:absolute;
+left:6%;
+bottom:35px;
+display:flex;
+align-items:center;
+gap:15px;
+color:#9e978d;
+font-size:9px;
+letter-spacing:3px;
+text-transform:uppercase;
+}
+
+.scroll-bar{
+width:55px;
+height:1px;
+background:var(--gold);
+position:relative;
+overflow:hidden;
+}
+
+.scroll-bar::after{
+content:"";
+position:absolute;
+inset:0;
+background:white;
+animation:scrollLine 2s ease infinite;
+}
+
+@keyframes scrollLine{
+0%{transform:translateX(-100%)}
+100%{transform:translateX(100%)}
+}
+
+/* PARTICLES */
+
+.particles{
+position:absolute;
+inset:0;
+z-index:-1;
+pointer-events:none;
+overflow:hidden;
+}
+
+.particle{
+position:absolute;
+width:2px;
+height:2px;
+border-radius:50%;
+background:#d7b783;
+opacity:0;
+animation:floatParticle 8s linear infinite;
+}
+
+@keyframes floatParticle{
+0%{transform:translateY(40px);opacity:0}
+20%{opacity:.7}
+80%{opacity:.5}
+100%{transform:translateY(-220px);opacity:0}
+}
+
+/* INTRO */
+
+.intro{
+padding:150px 0 135px;
+position:relative;
+text-align:center;
+}
+
+.intro-inner{
+max-width:850px;
+margin:auto;
+}
+
+.intro-mark{
+font-family:var(--serif);
+font-size:60px;
+color:var(--gold);
+opacity:.65;
+line-height:.6;
+}
+
+.intro h2{
+font-family:var(--serif);
+font-weight:300;
+font-size:clamp(32px,4.5vw,54px);
+line-height:1.15;
+margin:35px 0;
+color:#e9dfd1;
+}
+
+.intro h2 em{color:var(--gold2)}
+
+.intro p{
+font-family:var(--script);
+font-size:clamp(23px,2.8vw,32px);
+color:#a9a197;
+line-height:1.5;
+}
+
+/* FAMILY */
+
+.family{
+padding:110px 0 150px;
+background:linear-gradient(180deg,transparent,rgba(18,20,26,.65),transparent);
+}
+
+.family-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+}
+
+.family-card{
+position:relative;
+min-height:420px;
+padding:45px;
+border:1px solid rgba(201,168,117,.15);
+background:
+radial-gradient(ellipse at 100% 0%,rgba(201,168,117,.08),transparent 50%),
+linear-gradient(145deg,#12151c,#0b0d12);
+overflow:hidden;
+transition:transform .6s ease,border-color .6s ease;
+}
+
+.family-card:hover{
+transform:translateY(-8px);
+border-color:rgba(201,168,117,.5);
+}
+
+.card-number{
+position:absolute;
+right:35px;
+top:25px;
+font-family:var(--serif);
+font-size:14px;
+color:#7e7465;
+}
+
+.card-symbol{
+width:65px;
+height:65px;
+border:1px solid rgba(201,168,117,.35);
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:var(--serif);
+font-size:30px;
+color:var(--gold2);
+margin-bottom:40px;
+position:relative;
+}
+
+.card-symbol::after{
+content:"";
+position:absolute;
+inset:5px;
+border:1px solid rgba(201,168,117,.13);
+}
+
+.card-label{
+font-size:9px;
+letter-spacing:3px;
+text-transform:uppercase;
+color:var(--gold);
+}
+
+.family-card h3{
+font-family:var(--serif);
+font-weight:300;
+font-size:clamp(28px,3.3vw,40px);
+margin-top:10px;
+line-height:1;
+color:#e9dfd1;
+}
+
+.family-card h3 em{
+font-family:var(--script);
+color:var(--gold2);
+font-size:34px;
+}
+
+.card-desc{
+font-family:var(--script);
+font-size:clamp(21px,2.3vw,26px);
+color:#aaa196;
+line-height:1.45;
+margin-top:25px;
+max-width:420px;
+}
+
+.card-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-top:1px solid var(--line);
+padding-top:20px;
+margin-top:35px;
+color:#8c857a;
+font-size:9px;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+
+.card-bottom span:last-child{
+font-family:var(--script);
+font-size:23px;
+letter-spacing:0;
+text-transform:none;
+color:var(--gold2);
+}
+
+/* VALUES */
+
+.values{padding:120px 0}
+
+.values-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);
+}
+
+.value-item{
+text-align:center;
+padding:55px 25px;
+border-right:1px solid var(--line);
+transition:.4s;
+}
+
+.value-item:last-child{border-right:none}
+
+.value-item:hover{background:rgba(201,168,117,.035)}
+
+.value-icon{
+color:var(--gold);
+font-family:var(--serif);
+font-size:30px;
+margin-bottom:18px;
+}
+
+.value-item h3{
+font-family:var(--serif);
+font-size:27px;
+font-weight:400;
+color:#e7dccd;
+}
+
+.value-item p{
+font-family:var(--script);
+font-size:22px;
+color:#999187;
+margin-top:10px;
+}
+
+/* LETTER */
+
+.letter{
+padding:140px 0;
+position:relative;
+}
+
+.letter-box{
+display:grid;
+grid-template-columns:.85fr 1.15fr;
+background:#11141a;
+border:1px solid var(--line);
+overflow:hidden;
+}
+
+.letter-image{
+position:relative;
+min-height:650px;
+}
+
+.letter-image img{filter:brightness(.7) saturate(.65)}
+
+.letter-image::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(90deg,transparent,rgba(17,20,26,.75));
+}
+
+.letter-content{
+padding:65px 65px 75px;
+position:relative;
+}
+
+.letter-content::before{
+content:"“";
+position:absolute;
+right:35px;
+top:0;
+font-family:var(--serif);
+font-size:120px;
+color:rgba(201,168,117,.08);
+}
+
+.letter-content .eyebrow{margin-bottom:28px}
+
+.letter-content h2{
+font-family:var(--script);
+font-size:clamp(36px,4vw,52px);
+font-weight:400;
+color:var(--gold2);
+line-height:1.15;
+}
+
+.letter-content h3{
+font-family:var(--serif);
+font-weight:300;
+font-size:30px;
+color:#e8dfd4;
+margin:15px 0 30px;
+}
+
+.letter-content p{
+font-family:var(--script);
+font-size:clamp(21px,2.2vw,26px);
+line-height:1.55;
+color:#b5aca1;
+margin-bottom:22px;
+}
+
+.letter-sign{
+margin-top:35px;
+padding-top:25px;
+border-top:1px solid var(--line);
+font-family:var(--script);
+font-size:30px;
+color:var(--gold2);
+}
+
+/* MEMORIES */
+
+.memories{padding:130px 0}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:1.1fr .9fr 1fr;
+grid-template-rows:270px 270px;
+gap:15px;
+}
+
+.gallery-item{
+position:relative;
+overflow:hidden;
+border:1px solid rgba(201,168,117,.12);
+}
+
+.gallery-item:first-child{
+grid-row:span 2;
+}
+
+.gallery-item:nth-child(4){grid-column:span 2}
+
+.gallery-item img{
+transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .7s;
+filter:brightness(.72) saturate(.65);
+}
+
+.gallery-item:hover img{
+transform:scale(1.08);
+filter:brightness(.9) saturate(.85);
+}
+
+.gallery-caption{
+position:absolute;
+inset:auto 0 0;
+padding:30px 25px 20px;
+background:linear-gradient(transparent,rgba(5,7,10,.85));
+}
+
+.gallery-caption span{
+font-size:9px;
+letter-spacing:3px;
+text-transform:uppercase;
+color:var(--gold);
+}
+
+.gallery-caption h3{
+font-family:var(--script);
+font-size:25px;
+font-weight:400;
+color:#f0e6d9;
+}
+
+/* WISHES */
+
+.wishes{
+padding:145px 0;
+text-align:center;
+background:radial-gradient(ellipse at center,rgba(201,168,117,.07),transparent 65%);
+}
+
+.wishes-inner{
+max-width:900px;
+margin:auto;
+}
+
+.wishes .eyebrow{margin-bottom:30px}
+
+.wishes h2{
+font-family:var(--serif);
+font-weight:300;
+font-size:clamp(38px,5.5vw,72px);
+line-height:1.05;
+color:#e9dfd2;
+}
+
+.wishes h2 em{
+font-family:var(--script);
+font-size:clamp(48px,6.5vw,82px);
+color:var(--gold2);
+}
+
+.wishes p{
+font-family:var(--script);
+font-size:clamp(23px,2.8vw,32px);
+line-height:1.5;
+color:#aaa196;
+margin-top:35px;
+}
+
+/* FINAL */
+
+.final-section{
+position:relative;
+padding:160px 0 120px;
+overflow:hidden;
+text-align:center;
+background:
+linear-gradient(0deg,#080a0e,rgba(8,10,14,.65)),
+url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.final-inner{
+max-width:950px;
+margin:auto;
+}
+
+.final-kicker{
+font-size:9px;
+letter-spacing:5px;
+text-transform:uppercase;
+color:var(--gold);
+}
+
+.final-title{
+font-family:var(--serif);
+font-weight:300;
+font-size:clamp(42px,6vw,78px);
+line-height:1;
+margin:30px 0 15px;
+color:#f2e8db;
+}
+
+.final-title span{
+display:block;
+font-family:var(--script);
+font-size:clamp(55px,8vw,95px);
+color:var(--gold2);
+margin-top:10px;
+}
+
+.family-signature{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top:65px;
+}
+
+.signature-item{
+font-family:var(--script);
+font-size:30px;
+color:#e2d5c2;
+}
+
+.signature-dot{
+width:4px;
+height:4px;
+background:var(--gold);
+border-radius:50%;
+}
+
+.final-message{
+font-family:var(--script);
+font-size:27px;
+color:#aaa095;
+margin-top:50px;
+}
+
+/* FOOTER */
+
+footer{
+padding:35px 0;
+border-top:1px solid var(--line);
+background:#080a0e;
+}
+
+.footer-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+}
+
+.footer-brand{
+font-family:var(--script);
+font-size:28px;
+color:var(--gold2);
+}
+
+.footer-copy{
+font-size:9px;
+letter-spacing:1px;
+color:#77736e;
+}
+
+.footer-note{
+font-family:var(--script);
+font-size:21px;
+color:#a69b8d;
+}
+
+/* BACK TO TOP */
+
+.back-top{
+position:fixed;
+right:25px;
+bottom:25px;
+width:43px;
+height:43px;
+display:flex;
+align-items:center;
+justify-content:center;
+border:1px solid var(--line);
+background:rgba(10,12,16,.8);
+color:var(--gold2);
+cursor:pointer;
+z-index:900;
+opacity:0;
+visibility:hidden;
+transform:translateY(10px);
+transition:.35s;
+backdrop-filter:blur(10px);
+}
+
+.back-top.show{
+opacity:1;
+visibility:visible;
+transform:translateY(0);
+}
+
+.back-top:hover{
+background:var(--gold);
+color:#080a0e;
+}
+
+/* SCROLL REVEAL */
+
+.reveal{
+opacity:0;
+transform:translateY(45px);
+filter:blur(5px);
+transition:
+opacity 1.15s cubic-bezier(.16,1,.3,1),
+transform 1.15s cubic-bezier(.16,1,.3,1),
+filter 1.15s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal-left,.reveal-right{
+opacity:0;
+filter:blur(5px);
+transition:all 1.2s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal-left{transform:translateX(-50px)}
+.reveal-right{transform:translateX(50px)}
+
+.reveal-scale{
+opacity:0;
+transform:scale(.94);
+filter:blur(4px);
+transition:all 1.25s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-scale.visible{
+opacity:1;
+transform:translate(0) scale(1);
+filter:blur(0);
+}
+
+.delay-1{transition-delay:.12s}
+.delay-2{transition-delay:.24s}
+.delay-3{transition-delay:.36s}
+.delay-4{transition-delay:.48s}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.nav-links{gap:20px}
+
+.family-card{
+padding:35px;
+min-height:390px;
+}
+
+.letter-box{grid-template-columns:1fr}
+
+.letter-image{min-height:350px}
+
+.letter-image::after{
+background:linear-gradient(0deg,#11141a,transparent 50%);
+}
+
+.letter-content{padding:45px}
+
+.values-grid{grid-template-columns:repeat(2,1fr)}
+
+.value-item:nth-child(2){border-right:none}
+
+.value-item:nth-child(1),
+.value-item:nth-child(2){
+border-bottom:1px solid var(--line);
+}
+
+.gallery-grid{grid-template-rows:220px 220px}
+}
+
+@media(max-width:650px){
+
+.container{width:90%}
+
+.navbar{padding:17px 0}
+
+.brand{font-size:27px}
+
+.menu-btn{display:block}
+
+.nav-links{
+position:absolute;
+top:100%;
+left:0;
+width:100%;
+background:rgba(8,10,14,.97);
+backdrop-filter:blur(20px);
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:0;
+max-height:0;
+overflow:hidden;
+transition:max-height .5s ease;
+border-bottom:1px solid transparent;
+}
+
+.nav-links.open{
+max-height:400px;
+border-bottom-color:var(--line);
+}
+
+.nav-links a{
+padding:18px;
+width:100%;
+text-align:center;
+}
+
+.nav-cta{border:none}
+
+.hero{min-height:90svh}
+
+.hero-bg img{object-position:60% center}
+
+.hero-overlay{
+background:
+linear-gradient(90deg,rgba(7,9,13,.85),rgba(7,9,13,.4)),
+linear-gradient(0deg,#080a0e 0%,transparent 70%);
+}
+
+.hero-content{padding-top:90px}
+
+.hero h1{
+font-size:56px;
+letter-spacing:-1px;
+}
+
+.hero h1 span{font-size:59px}
+
+.hero-desc{font-size:24px}
+
+.hero-side{display:none}
+
+.hero-scroll{bottom:22px}
+
+.intro{padding:100px 0}
+
+.family{padding:80px 0 100px}
+
+.section-heading{margin-bottom:45px}
+
+.family-grid{
+grid-template-columns:1fr;
+gap:18px;
+}
+
+.family-card{
+min-height:350px;
+padding:32px;
+}
+
+.card-symbol{margin-bottom:30px}
+
+.values{padding:80px 0}
+
+.value-item{padding:35px 15px}
+
+.value-item h3{font-size:25px}
+
+.value-item p{font-size:20px}
+
+.letter{padding:85px 0}
+
+.letter-image{min-height:300px}
+
+.letter-content{padding:32px 27px 40px}
+
+.letter-content h3{font-size:27px}
+
+.memories{padding:85px 0}
+
+.gallery-grid{
+grid-template-columns:1fr 1fr;
+grid-template-rows:220px 180px 200px;
+gap:10px;
+}
+
+.gallery-item:first-child{
+grid-column:span 2;
+grid-row:auto;
+}
+
+.gallery-item:nth-child(4){grid-column:span 2}
+
+.gallery-caption{padding:25px 15px 15px}
+
+.gallery-caption h3{font-size:23px}
+
+.wishes{padding:100px 0}
+
+.final-section{padding:110px 0 90px}
+
+.family-signature{
+gap:13px;
+margin-top:45px;
+}
+
+.signature-item{font-size:27px}
+
+.final-message{font-size:24px}
+
+.footer-inner{
+flex-direction:column;
+text-align:center;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+
+*,*::before,*::after{
+animation-duration:.01ms!important;
+transition-duration:.01ms!important;
+scroll-behavior:auto!important;
+}
+
+.reveal,.reveal-left,.reveal-right,.reveal-scale{
+opacity:1;
+transform:none;
+filter:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="preloader" id="preloader">
+<div class="loader-brand">Our Family</div>
+<div class="loader-line"></div>
+</div>
+
+<header class="navbar" id="navbar">
+<div class="container nav-inner">
+
+<a href="#home" class="brand">
+OurFamily.
+<small>A Beautiful Story</small>
+</a>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+
+<nav class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#family">Our Family</a>
+<a href="#values">Our Values</a>
+<a href="#letter">A Letter</a>
+<a href="#memories">Memories</a>
+<a href="#wishes" class="nav-cta">Our Wishes</a>
+</nav>
+
+</div>
+</header>
+
+<!-- HERO: BUTTONS REMOVED -->
+
+<section class="hero" id="home">
+
+<div class="hero-bg">
+<img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=2200&q=90" alt="Family together">
+</div>
+
+<div class="hero-overlay"></div>
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+<div class="hero-content">
+
+<div class="hero-kicker reveal">
+A story written with love
+</div>
+
+<h1 class="reveal delay-1">
+Home is
+<span>Where We Belong.</span>
+</h1>
+
+<p class="hero-desc reveal delay-2">
+They are made of love, memories, sacrifices,
+and a lifetime of togetherness.
+</p>
+
+</div>
+</div>
+
+<div class="hero-side">
+A lifetime of love · A lifetime of memories
+</div>
+
+<div class="hero-scroll">
+<div class="scroll-bar"></div>
+Scroll to discover
+</div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+<div class="container intro-inner">
+
+<div class="intro-mark reveal">“</div>
+
+<h2 class="reveal delay-1">
+A house becomes a home because of the people who fill it
+with <em>love, warmth, and meaning.</em>
+</h2>
+
+<div class="gold-line reveal delay-2"></div>
+
+<p class="reveal delay-3">
+And in the beautiful story of my life,
+my family will always be the most precious chapter.
+</p>
+
+</div>
+</section>
+
+<!-- FAMILY -->
+
+<section class="family" id="family">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div class="eyebrow">The people who mean everything</div>
+
+<h2>My World, <em>My Family.</em></h2>
+
+<p>Four hearts. One beautiful home.</p>
+
+</div>
+
+<div class="family-grid">
+
+<article class="family-card reveal">
+
+<div class="card-number">01 / 04</div>
+<div class="card-symbol">♔</div>
+
+<div class="card-label">The strength of our home</div>
+
+<h3>My Father<br><em>The Pillar of Our Family</em></h3>
+
+<p class="card-desc">
+The man whose strength carries our dreams,
+whose sacrifices shape our future,
+and whose quiet love means more
+than a thousand words could ever express.
+</p>
+
+<div class="card-bottom">
+<span>Strength · Guidance</span>
+<span>My Hero</span>
+</div>
+
+</article>
+
+<article class="family-card reveal delay-1">
+
+<div class="card-number">02 / 04</div>
+<div class="card-symbol">♡</div>
+
+<div class="card-label">The soul of our home</div>
+
+<h3>My Mother<br><em>The Heart of Our Home</em></h3>
+
+<p class="card-desc">
+The warmth behind every smile,
+the kindness in every little moment,
+and the beautiful soul whose love
+makes every place feel like home.
+</p>
+
+<div class="card-bottom">
+<span>Love · Kindness</span>
+<span>My Blessing</span>
+</div>
+
+</article>
+
+<article class="family-card reveal">
+
+<div class="card-number">03 / 04</div>
+<div class="card-symbol">✦</div>
+
+<div class="card-label">A friendship beyond words</div>
+
+<h3>My Older Brother<br><em>My First Friend in Life</em></h3>
+
+<p class="card-desc">
+A companion through life's little adventures,
+a bond that grows stronger with time,
+and a brother whose presence
+makes the journey feel less lonely.
+</p>
+
+<div class="card-bottom">
+<span>Friendship · Support</span>
+<span>My Brother</span>
+</div>
+
+</article>
+
+<article class="family-card reveal delay-1">
+
+<div class="card-number">04 / 04</div>
+<div class="card-symbol">✧</div>
+
+<div class="card-label">The youngest dreamer</div>
+
+<h3>And Me<br><em>The Youngest Son</em></h3>
+
+<p class="card-desc">
+The youngest heart in this family,
+still learning, still dreaming,
+and forever grateful to belong
+to a world filled with so much love.
+</p>
+
+<div class="card-bottom">
+<span>Dreams · Gratitude</span>
+<span>The Youngest</span>
+</div>
+
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- VALUES -->
+
+<section class="values" id="values">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div class="eyebrow">What makes us a family</div>
+
+<h2>Our Beautiful <em>Values.</em></h2>
+
+<p>Little things that mean everything.</p>
+
+</div>
+
+<div class="values-grid">
+
+<div class="value-item reveal">
+<div class="value-icon">♡</div>
+<h3>Love</h3>
+<p>The language of our hearts.</p>
+</div>
+
+<div class="value-item reveal delay-1">
+<div class="value-icon">✧</div>
+<h3>Respect</h3>
+<p>The foundation of our bond.</p>
+</div>
+
+<div class="value-item reveal delay-2">
+<div class="value-icon">∞</div>
+<h3>Togetherness</h3>
+<p>Stronger when we are one.</p>
+</div>
+
+<div class="value-item reveal delay-3">
+<div class="value-icon">☼</div>
+<h3>Happiness</h3>
+<p>The joy we share every day.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- LETTER -->
+
+<section class="letter" id="letter">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div class="eyebrow">Words from the heart</div>
+
+<h2>A Letter <em>To My Family.</em></h2>
+
+<p>For the people I could never replace.</p>
+
+</div>
+
+<div class="letter-box reveal-scale">
+
+<div class="letter-image">
+<img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1100&q=85" alt="A loving family together">
+</div>
+
+<div class="letter-content">
+
+<div class="eyebrow">To the most precious people in my life</div>
+
+<h2>Dear My Family,</h2>
+
+<h3>A few words from my heart...</h3>
+
+<p>
+Sometimes I wonder how lucky I am to have people like you
+in my life. No matter how beautiful the world becomes,
+nothing can ever replace the warmth of our home
+or the love I receive from my family.
+</p>
+
+<p>
+To my father, thank you for your strength,
+your sacrifices, and everything you do
+even when nobody sees it.
+</p>
+
+<p>
+To my mother, thank you for your endless love,
+your kindness, and the warmth
+that makes our home so special.
+</p>
+
+<p>
+To my older brother, thank you for being
+a part of my journey, my childhood,
+my memories, and the life we share.
+</p>
+
+<p>
+I may not always express everything I feel,
+but please know that each of you holds
+a special place in my heart.
+I hope we always remain close,
+support one another, and keep creating
+beautiful memories together.
+</p>
+
+<p>
+No matter where life takes us,
+I will always be grateful for this family
+and for the beautiful bond we share.
+</p>
+
+<div class="letter-sign">
+With all my love,<br>
+The Youngest Son
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- MEMORIES -->
+
+<section class="memories" id="memories">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div class="eyebrow">Little moments, endless meaning</div>
+
+<h2>Memories <em>We Keep.</em></h2>
+
+<p>The beauty of life is in the moments we share.</p>
+
+</div>
+
+<div class="gallery-grid">
+
+<div class="gallery-item reveal-scale">
+<img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=85" alt="Family together">
+<div class="gallery-caption">
+<span>01 · Togetherness</span>
+<h3>Our Little World</h3>
+</div>
+</div>
+
+<div class="gallery-item reveal delay-1">
+<img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=85" alt="Beautiful home memories">
+<div class="gallery-caption">
+<span>02 · Home</span>
+<h3>Where Love Lives</h3>
+</div>
+</div>
+
+<div class="gallery-item reveal delay-2">
+<img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=800&q=85" alt="Family celebrating">
+<div class="gallery-caption">
+<span>03 · Happiness</span>
+<h3>Moments of Joy</h3>
+</div>
+</div>
+
+<div class="gallery-item reveal delay-3">
+<img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=85" alt="People sharing a special moment">
+<div class="gallery-caption">
+<span>04 · Forever in our hearts</span>
+<h3>The Memories That Matter</h3>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- WISHES -->
+
+<section class="wishes" id="wishes">
+
+<div class="container wishes-inner">
+
+<div class="eyebrow reveal">My greatest wish</div>
+
+<h2 class="reveal delay-1">
+May My Parents<br>
+<em>Live a Beautiful Life.</em>
+</h2>
+
+<div class="gold-line reveal delay-2"></div>
+
+<p class="reveal delay-3">
+May they always be blessed with good health,
+peaceful hearts, endless happiness,
+and countless beautiful years ahead.
+<br><br>
+May every coming day bring them more reasons to smile,
+more moments to cherish,
+and more love than their hearts could ever hold.
+</p>
+
+</div>
+</section>
+
+<!-- FINAL -->
+
+<section class="final-section">
+
+<div class="container final-inner">
+
+<div class="final-kicker reveal">
+The most beautiful part of my life
+</div>
+
+<h2 class="final-title reveal delay-1">
+Four Hearts.
+<span>One Home.</span>
+</h2>
+
+<div class="gold-line reveal delay-2"></div>
+
+<div class="family-signature reveal delay-3">
+
+<span class="signature-item">Father</span>
+<span class="signature-dot"></span>
+
+<span class="signature-item">Mother</span>
+<span class="signature-dot"></span>
+
+<span class="signature-item">Older Brother</span>
+<span class="signature-dot"></span>
+
+<span class="signature-item">Me</span>
+
+</div>
+
+<p class="final-message reveal delay-4">
+The people I love. The home I cherish.
+The story I hold close to my heart.
+</p>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container footer-inner">
+
+<div class="footer-brand">OurFamily.</div>
+
+<div class="footer-copy">
+A PERSONAL TRIBUTE TO THE PEOPLE I LOVE
+</div>
+
+<div class="footer-note">Made with love</div>
+
+</div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+
+/* PRELOADER */
+
+window.addEventListener("load",function(){
+
+setTimeout(function(){
+document.getElementById("preloader").classList.add("hide");
+},700);
+
+});
+
+/* NAVBAR */
+
+const navbar=document.getElementById("navbar");
+const backTop=document.getElementById("backTop");
+
+window.addEventListener("scroll",function(){
+
+if(window.scrollY>60){
+
+navbar.classList.add("scrolled");
+backTop.classList.add("show");
+
+}else{
+
+navbar.classList.remove("scrolled");
+backTop.classList.remove("show");
+
+}
+
+});
+
+/* MOBILE MENU */
+
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",function(){
+
+navLinks.classList.toggle("open");
+
+menuBtn.innerHTML=
+navLinks.classList.contains("open")?"✕":"☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link){
+
+link.addEventListener("click",function(){
+
+navLinks.classList.remove("open");
+menuBtn.innerHTML="☰";
+
+});
+
+});
+
+/* SCROLL REVEAL */
+
+const revealElements=document.querySelectorAll(
+".reveal,.reveal-left,.reveal-right,.reveal-scale"
+);
+
+const observer=new IntersectionObserver(function(entries){
+
+entries.forEach(function(entry){
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+
+}
+
+});
+
+},{
+threshold:0.12,
+rootMargin:"0px 0px -35px 0px"
+});
+
+revealElements.forEach(function(element){
+observer.observe(element);
+});
+
+/* BACK TO TOP */
+
+backTop.addEventListener("click",function(){
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+});
+
+/* FLOATING PARTICLES */
+
+const particleContainer=document.getElementById("particles");
+
+for(let i=0;i<24;i++){
+
+const particle=document.createElement("span");
+
+particle.className="particle";
+particle.style.left=Math.random()*100+"%";
+particle.style.top=Math.random()*100+"%";
+particle.style.animationDelay=Math.random()*8+"s";
+particle.style.animationDuration=(6+Math.random()*8)+"s";
+
+particleContainer.appendChild(particle);
+
+}
+
+/* SMOOTH NAVIGATION */
+
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+
+anchor.addEventListener("click",function(event){
+
+const target=document.querySelector(anchor.getAttribute("href"));
+
+if(target){
+
+event.preventDefault();
+
+target.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+});
+
+});
+
+/* IMAGE FALLBACK */
+
+document.querySelectorAll("img").forEach(function(img){
+
+img.addEventListener("error",function(){
+
+this.style.display="none";
+
+});
+
+});
+
+/* Console logging intentionally removed */
+
+</script>
+
+</body>
+</html>
